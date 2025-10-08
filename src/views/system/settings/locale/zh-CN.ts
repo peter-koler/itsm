@@ -1,0 +1,26 @@
+export default {
+  'settings.logo': 'Logo设置',
+  'settings.logo.current': '当前Logo',
+  'settings.logo.upload': '上传Logo',
+  'settings.logo.upload.tips':
+    '支持 JPG、PNG 格式，建议尺寸 120×40 像素，文件大小不超过 2MB',
+  'settings.logo.save': '保存设置',
+  'settings.logo.reset': '重置默认',
+  'settings.logo.success': 'Logo设置成功！',
+  'settings.logo.error': 'Logo设置失败，请稍后重试',
+  'settings.logo.upload.error': '文件上传失败，请检查文件格式和大小',
+  'settings.logo.reset.confirm': '确定要重置为系统默认Logo吗？',
+  'settings.logo.reset.success': 'Logo已重置为默认',
+  'settings.idle': '用户空闲设置',
+  'settings.idle.timeout': '空闲超时时间',
+  'settings.idle.timeout.tips':
+    '用户无操作超过此时间后将自动退出登录，建议设置为15-120分钟',
+  'settings.idle.timeout.label': '超时时间（分钟）',
+  'settings.idle.timeout.placeholder': '请输入超时时间',
+  'settings.idle.save': '保存设置',
+  'settings.idle.success': '空闲超时设置成功！',
+  'settings.idle.error': '空闲超时设置失败，请稍后重试',
+  'settings.breadcrumb.system': '系统管理',
+  'settings.breadcrumb.settings': '系统设置',
+  'settings.save': '保存',
+};

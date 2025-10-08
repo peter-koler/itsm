@@ -1,0 +1,57 @@
+export default {
+  'organization.form.search': '搜索',
+  'organization.form.search.placeholder': '请输入组织名称或编码',
+  'organization.form.status': '状态',
+  'organization.form.status.enabled': '启用',
+  'organization.form.status.disabled': '停用',
+  'organization.form.createdTime': '创建时间',
+  'organization.form.reset': '重置',
+  'organization.form.selectDefault': '全部',
+
+  'organization.operation.create': '新建',
+  'organization.operation.refresh': '刷新',
+
+  'organization.tree.title': '组织架构',
+  'organization.tree.expandAll': '展开全部',
+  'organization.tree.collapseAll': '收起全部',
+  'organization.tree.refresh': '刷新树结构',
+
+  'organization.columns.index': '#',
+  'organization.columns.name': '组织名称',
+  'organization.columns.code': '组织编码',
+  'organization.columns.status': '状态',
+  'organization.columns.userCount': '人数统计',
+  'organization.columns.createdTime': '创建时间',
+  'organization.columns.operations': '操作',
+  'organization.columns.operations.edit': '编辑',
+  'organization.columns.operations.addChild': '添加子组织',
+  'organization.columns.operations.delete': '删除',
+
+  'organization.contextMenu.addChild': '添加子组织',
+  'organization.contextMenu.edit': '编辑',
+  'organization.contextMenu.disable': '停用',
+  'organization.contextMenu.enable': '启用',
+  'organization.contextMenu.delete': '删除',
+
+  'organization.actions.refresh': '刷新',
+  'organization.actions.density': '密度',
+  'organization.actions.columnSetting': '列设置',
+
+  'organization.size.mini': '迷你',
+  'organization.size.small': '偏小',
+  'organization.size.medium': '中等',
+  'organization.size.large': '偏大',
+
+  'organization.delete.title': '确认删除',
+  'organization.delete.content': '确定要删除组织"{name}"吗？',
+  'organization.delete.confirm': '确定要删除该组织吗？',
+
+  'organization.message.createSuccess': '创建成功',
+  'organization.message.updateSuccess': '更新成功',
+  'organization.message.deleteSuccess': '删除成功',
+  'organization.message.deleteFailed': '删除失败',
+  'organization.message.enableSuccess': '启用成功',
+  'organization.message.disableSuccess': '停用成功',
+  'organization.message.operationFailed': '操作失败',
+  'organization.message.refreshSuccess': '刷新成功',
+};

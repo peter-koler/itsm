@@ -1,0 +1,3 @@
+/Users/peter/Documents/code/ITSM/itsm/src/views/cmdb/model-detail/components/AttributePreview.vue
+/Users/peter/Documents/code/ITSM/itsm/src/views/cmdb/model-detail/components/AttributeTemplateModal.vue
+/Users/peter/Documents/code/ITSM/itsm/src/views/cmdb/model-detail/components/EnhancedAttributeConfigPanel.vue

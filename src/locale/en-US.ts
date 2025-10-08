@@ -25,8 +25,12 @@ import locale500 from '@/views/exception/500/locale/en-US';
 
 import localeUserInfo from '@/views/user/info/locale/en-US';
 import localeUserSetting from '@/views/user/setting/locale/en-US';
+import localeOrganization from '@/views/system/organization/locale/en-US';
+import localeRole from '@/views/system/role/locale/en-US';
 
 import localeSettings from './en-US/settings';
+import localeDictionary from './en-US/dictionary';
+import localeCmdb from './en-US/cmdb';
 
 export default {
   'menu.dashboard': 'Dashboard',
@@ -40,10 +44,35 @@ export default {
   'menu.profile': 'Profile',
   'menu.visualization': 'Data Visualization',
   'menu.user': 'User Center',
+  'menu.system': 'System Management',
+  'menu.system.organization': 'Organization',
+  'menu.system.user': 'User Management',
+  'menu.system.role': 'Role Management',
+  'menu.system.settings': 'System Settings',
+  'menu.cmdb': 'Configuration Center',
+  'menu.cmdb.modelManagement': 'Model Management',
+  'menu.cmdb.configRepository': 'Configuration Repository',
+  'menu.cmdb.relationGraph': 'Relation Graph',
+  'menu.cmdb.triggers': 'Trigger Configuration',
+  'menu.cmdb.expiry_records': 'Expiry Records',
+  'menu.dictionary': 'Data Dictionary',
+  'menu.dictionary.management': 'Dictionary Management',
   'menu.arcoWebsite': 'Arco Design',
   'menu.faq': 'FAQ',
   'navbar.docs': 'Docs',
   'navbar.action.locale': 'Switch to English',
+
+  // Common translation keys
+  'common.keyword': 'Keyword',
+  'common.status': 'Status',
+  'common.search': 'Search',
+  'common.reset': 'Reset',
+  'common.createTime': 'Create Time',
+  'common.operations': 'Operations',
+  'common.active': 'Active',
+  'common.inactive': 'Inactive',
+  'common.all': 'All',
+
   ...localeSettings,
   ...localeMessageBox,
   ...localeLogin,
@@ -64,4 +93,8 @@ export default {
   ...locale500,
   ...localeUserInfo,
   ...localeUserSetting,
+  ...localeOrganization,
+  ...localeRole,
+  ...localeDictionary,
+  ...localeCmdb,
 };

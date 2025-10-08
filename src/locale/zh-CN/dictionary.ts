@@ -1,0 +1,123 @@
+export default {
+  'menu.dictionary': '数据字典',
+  'menu.dictionary.management': '字典管理',
+
+  // 字典管理
+  'dictionary.management.title': '数据字典管理',
+  'dictionary.list.title': '字典列表',
+  'dictionary.search.placeholder': '请输入字典名称或编码',
+
+  // 字典分类
+  'dictionary.category.title': '字典分类',
+  'dictionary.category.create': '新建分类',
+  'dictionary.category.edit': '编辑分类',
+  'dictionary.category.deleteConfirm': '确定要删除分类 "{name}" 吗？',
+  'dictionary.category.createSuccess': '分类创建成功',
+  'dictionary.category.updateSuccess': '分类更新成功',
+  'dictionary.category.saveError': '分类保存失败',
+
+  // 字典分类字段
+  'dictionary.category.fields.name': '分类名称',
+  'dictionary.category.fields.name.placeholder': '请输入分类名称',
+  'dictionary.category.fields.name.required': '请输入分类名称',
+  'dictionary.category.fields.name.maxLength': '分类名称不能超过100个字符',
+  'dictionary.category.fields.code': '分类编码',
+  'dictionary.category.fields.code.placeholder': '请输入分类编码',
+  'dictionary.category.fields.code.required': '请输入分类编码',
+  'dictionary.category.fields.code.maxLength': '分类编码不能超过50个字符',
+  'dictionary.category.fields.code.pattern':
+    '编码必须以字母开头，只能包含字母、数字和下划线',
+  'dictionary.category.fields.description': '分类描述',
+  'dictionary.category.fields.description.placeholder': '请输入分类描述',
+  'dictionary.category.fields.description.maxLength':
+    '分类描述不能超过500个字符',
+  'dictionary.category.fields.sort_order': '排序',
+  'dictionary.category.fields.sort_order.placeholder': '请输入排序值',
+  'dictionary.category.fields.sort_order.min': '排序值不能小于0',
+  'dictionary.category.fields.is_active': '是否启用',
+
+  // 字典
+  'dictionary.create': '新建字典',
+  'dictionary.edit': '编辑字典',
+  'dictionary.deleteConfirm': '确定要删除字典 "{name}" 吗？',
+  'dictionary.createSuccess': '字典创建成功',
+  'dictionary.updateSuccess': '字典更新成功',
+  'dictionary.saveError': '字典保存失败',
+  'dictionary.system': '系统字典',
+
+  // 字典字段
+  'dictionary.fields.category': '所属分类',
+  'dictionary.fields.category.placeholder': '请选择分类',
+  'dictionary.fields.category.required': '请选择分类',
+  'dictionary.fields.name': '字典名称',
+  'dictionary.fields.name.placeholder': '请输入字典名称',
+  'dictionary.fields.name.required': '请输入字典名称',
+  'dictionary.fields.name.maxLength': '字典名称不能超过100个字符',
+  'dictionary.fields.code': '字典编码',
+  'dictionary.fields.code.placeholder': '请输入字典编码',
+  'dictionary.fields.code.required': '请输入字典编码',
+  'dictionary.fields.code.maxLength': '字典编码不能超过50个字符',
+  'dictionary.fields.code.pattern':
+    '编码必须以字母开头，只能包含字母、数字和下划线',
+  'dictionary.fields.description': '字典描述',
+  'dictionary.fields.description.placeholder': '请输入字典描述',
+  'dictionary.fields.description.maxLength': '字典描述不能超过500个字符',
+  'dictionary.fields.sort_order': '排序',
+  'dictionary.fields.sort_order.placeholder': '请输入排序值',
+  'dictionary.fields.sort_order.min': '排序值不能小于0',
+  'dictionary.fields.is_active': '是否启用',
+  'dictionary.fields.is_system': '系统字典',
+  'dictionary.fields.is_system.help': '系统字典创建后不可修改此属性',
+
+  // 字典项
+  'dictionary.items.manage': '管理字典项',
+  'dictionary.items.create': '新建字典项',
+  'dictionary.items.edit': '编辑字典项',
+  'dictionary.items.deleteConfirm': '确定要删除字典项 "{label}" 吗？',
+  'dictionary.items.createSuccess': '字典项创建成功',
+  'dictionary.items.updateSuccess': '字典项更新成功',
+  'dictionary.items.saveError': '字典项保存失败',
+  'dictionary.items.default': '默认值',
+  'dictionary.items.batchImport': '批量导入',
+
+  // 字典项字段
+  'dictionary.items.fields.label': '显示标签',
+  'dictionary.items.fields.label.placeholder': '请输入显示标签',
+  'dictionary.items.fields.label.required': '请输入显示标签',
+  'dictionary.items.fields.label.maxLength': '显示标签不能超过100个字符',
+  'dictionary.items.fields.value': '字典值',
+  'dictionary.items.fields.value.placeholder': '请输入字典值',
+  'dictionary.items.fields.value.required': '请输入字典值',
+  'dictionary.items.fields.value.maxLength': '字典值不能超过100个字符',
+  'dictionary.items.fields.description': '描述',
+  'dictionary.items.fields.description.placeholder': '请输入描述',
+  'dictionary.items.fields.description.maxLength': '描述不能超过500个字符',
+  'dictionary.items.fields.sort_order': '排序',
+  'dictionary.items.fields.sort_order.placeholder': '请输入排序值',
+  'dictionary.items.fields.sort_order.min': '排序值不能小于0',
+  'dictionary.items.fields.is_active': '是否启用',
+  'dictionary.items.fields.is_default': '是否默认',
+  'dictionary.items.fields.is_default.help': '每个字典只能有一个默认值',
+  'dictionary.items.fields.extra_data': '扩展数据',
+  'dictionary.items.fields.extra_data.placeholder': '请输入JSON格式的扩展数据',
+  'dictionary.items.fields.extra_data.help':
+    '可选的JSON格式扩展数据，用于存储额外信息',
+  'dictionary.items.fields.extra_data.invalidJson':
+    '扩展数据必须是有效的JSON格式',
+
+  // 批量导入
+  'dictionary.items.import.manual': '手动输入',
+  'dictionary.items.import.file': '文件上传',
+  'dictionary.items.import.format': '数据格式',
+  'dictionary.items.import.formatTip': '请按照以下JSON格式输入数据：',
+  'dictionary.items.import.data': '导入数据',
+  'dictionary.items.import.dataPlaceholder': '请输入JSON格式的字典项数据',
+  'dictionary.items.import.uploadFile': '上传文件',
+  'dictionary.items.import.selectFile': '选择文件',
+  'dictionary.items.import.preview': '数据预览',
+  'dictionary.items.import.confirm': '确认导入',
+  'dictionary.items.import.noData': '请输入要导入的数据',
+  'dictionary.items.import.noValidData': '没有找到有效的数据',
+  'dictionary.items.import.success': '成功导入 {count} 条数据',
+  'dictionary.items.import.error': '导入失败，请检查数据格式',
+};

@@ -1,4 +1,12 @@
 export type RoleType = '' | '*' | 'admin' | 'user';
+
+export interface UserRole {
+  id: string;
+  name: string;
+  code: string;
+  description?: string;
+}
+
 export interface UserState {
   name?: string;
   avatar?: string;
@@ -16,4 +24,8 @@ export interface UserState {
   accountId?: string;
   certification?: number;
   role: RoleType;
+  // New fields for role-based permissions
+  roles: UserRole[];
+  permissions: string[];
+  organizations: string[];
 }

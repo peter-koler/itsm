@@ -4,7 +4,9 @@
       <a-space>
         <img
           alt="logo"
-          src="//p3-armor.byteimg.com/tos-cn-i-49unhts6dw/dfdba5317c0c20ce20e64fac803d52bc.svg~tplv-49unhts6dw-image.image"
+          :src="logoUrl"
+          class="navbar-logo"
+          @error="handleLogoError"
         />
         <a-typography-title
           :style="{ margin: 0, fontSize: '18px' }"
@@ -193,7 +195,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, inject } from 'vue';
+  import { computed, ref, inject, onMounted, onUnmounted } from 'vue';
   import { Message } from '@arco-design/web-vue';
   import { useDark, useToggle, useFullscreen } from '@vueuse/core';
   import { useAppStore, useUserStore } from '@/store';
@@ -201,7 +203,40 @@
   import useLocale from '@/hooks/locale';
   import useUser from '@/hooks/user';
   import Menu from '@/components/menu/index.vue';
+  import { getSystemSettings, getFullLogoUrl } from '@/api/system/settings';
   import MessageBox from '../message-box/index.vue';
+
+  // Default logo URL
+  const DEFAULT_LOGO_URL =
+    '//p3-armor.byteimg.com/tos-cn-i-49unhts6dw/dfdba5317c0c20ce20e64fac803d52bc.svg~tplv-49unhts6dw-image.image';
+
+  // Logo state
+  const logoUrl = ref(DEFAULT_LOGO_URL);
+
+  // Load current logo from settings
+  const loadLogo = async () => {
+    try {
+      const response = await getSystemSettings();
+      if (response.data.logo_url) {
+        logoUrl.value = getFullLogoUrl(response.data.logo_url);
+      }
+    } catch (error) {
+      // If settings don't exist, use default logo
+      // Silently use default logo
+    }
+  };
+
+  // Handle logo error (fallback to default)
+  const handleLogoError = () => {
+    logoUrl.value = DEFAULT_LOGO_URL;
+  };
+
+  // Listen for logo update events
+  const handleLogoUpdate = (event: Event) => {
+    const customEvent = event as CustomEvent;
+    const newLogoUrl = customEvent.detail.logoUrl;
+    logoUrl.value = newLogoUrl ? getFullLogoUrl(newLogoUrl) : DEFAULT_LOGO_URL;
+  };
 
   const appStore = useAppStore();
   const userStore = useUserStore();
@@ -260,6 +295,22 @@
     Message.success(res as string);
   };
   const toggleDrawerMenu = inject('toggleDrawerMenu') as () => void;
+
+  // Lifecycle
+  onMounted(() => {
+    loadLogo();
+    window.addEventListener(
+      'logoUpdated',
+      handleLogoUpdate as (event: Event) => void
+    );
+  });
+
+  onUnmounted(() => {
+    window.removeEventListener(
+      'logoUpdated',
+      handleLogoUpdate as (event: Event) => void
+    );
+  });
 </script>
 
 <style scoped lang="less">
@@ -275,6 +326,14 @@
     display: flex;
     align-items: center;
     padding-left: 20px;
+
+    .navbar-logo {
+      max-height: 32px;
+      max-width: 120px;
+      height: auto;
+      width: auto;
+      object-fit: contain;
+    }
   }
 
   .center-side {

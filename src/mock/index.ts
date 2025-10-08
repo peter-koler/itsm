@@ -2,6 +2,7 @@ import Mock from 'mockjs';
 
 import './user';
 import './message-box';
+// import './cmdb'; // 注释掉 CMDB 模拟数据，使用真实后端 API
 
 import '@/views/dashboard/workplace/mock';
 

@@ -28,11 +28,33 @@ const useUserStore = defineStore('user', {
     accountId: undefined,
     certification: undefined,
     role: '',
+    roles: [],
+    permissions: [],
+    organizations: [],
   }),
 
   getters: {
     userInfo(state: UserState): UserState {
       return { ...state };
+    },
+
+    // Check if user has a specific permission
+    hasPermission: (state) => (permission: string) => {
+      return state.permissions.includes(permission);
+    },
+
+    // Check if user has any of the specified permissions
+    hasAnyPermission: (state) => (permissions: string[]) => {
+      return permissions.some((permission) =>
+        state.permissions.includes(permission)
+      );
+    },
+
+    // Check if user has all of the specified permissions
+    hasAllPermissions: (state) => (permissions: string[]) => {
+      return permissions.every((permission) =>
+        state.permissions.includes(permission)
+      );
     },
   },
 
@@ -56,15 +78,27 @@ const useUserStore = defineStore('user', {
     // Get user's information
     async info() {
       const res = await getUserInfo();
+      const userInfo = res.data;
 
-      this.setInfo(res.data);
+      // Map the backend response to our store state
+      this.setInfo({
+        name: userInfo.name,
+        email: userInfo.email,
+        phone: userInfo.phone,
+        role: userInfo.role, // Legacy role field
+        roles: userInfo.roles,
+        permissions: userInfo.permissions,
+        organizations: userInfo.organizations,
+        // Set other fields if available
+        organization: userInfo.organizations?.[0], // First organization as default
+      });
     },
 
     // Login
     async login(loginForm: LoginData) {
       try {
         const res = await userLogin(loginForm);
-        setToken(res.data.token);
+        setToken(res.data.token || res.data.access_token);
       } catch (err) {
         clearToken();
         throw err;

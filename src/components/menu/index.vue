@@ -16,14 +16,9 @@
       const router = useRouter();
       const route = useRoute();
       const { menuTree } = useMenuTree();
-      const collapsed = computed({
-        get() {
-          if (appStore.device === 'desktop') return appStore.menuCollapse;
-          return false;
-        },
-        set(value: boolean) {
-          appStore.updateSettings({ menuCollapse: value });
-        },
+      const collapsed = computed(() => {
+        if (appStore.device === 'desktop') return appStore.menuCollapse;
+        return false;
       });
 
       const topMenu = computed(() => appStore.topMenu);
@@ -84,11 +79,6 @@
           ];
         }
       }, true);
-      const setCollapse = (val: boolean) => {
-        if (appStore.device === 'desktop')
-          appStore.updateSettings({ menuCollapse: val });
-      };
-
       const renderSubMenu = () => {
         function travel(_route: RouteRecordRaw[], nodes = []) {
           if (_route) {
@@ -128,7 +118,7 @@
       return () => (
         <a-menu
           mode={topMenu.value ? 'horizontal' : 'vertical'}
-          v-model:collapsed={collapsed.value}
+          collapsed={collapsed.value}
           v-model:open-keys={openKeys.value}
           show-collapse-button={appStore.device !== 'mobile'}
           auto-open={false}
@@ -136,7 +126,11 @@
           auto-open-selected={true}
           level-indent={34}
           style="height: 100%;width:100%;"
-          onCollapse={setCollapse}
+          onCollapse={(value: boolean) => {
+            if (appStore.device === 'desktop') {
+              appStore.updateSettings({ menuCollapse: value });
+            }
+          }}
         >
           {renderSubMenu()}
         </a-menu>

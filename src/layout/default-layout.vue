@@ -9,13 +9,11 @@
           v-if="renderMenu"
           v-show="!hideMenu"
           class="layout-sider"
-          breakpoint="xl"
           :collapsed="collapsed"
-          :collapsible="true"
+          :collapsible="false"
           :width="menuWidth"
           :style="{ paddingTop: navbar ? '60px' : '' }"
           :hide-trigger="true"
-          @collapse="setCollapsed"
         >
           <div class="menu-wrapper">
             <Menu />
@@ -45,15 +43,17 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed, watch, provide, onMounted } from 'vue';
+  import { ref, computed, provide, onMounted, watch } from 'vue';
   import { useRouter, useRoute } from 'vue-router';
   import { useAppStore, useUserStore } from '@/store';
+  import usePermission from '@/hooks/permission';
+
   import NavBar from '@/components/navbar/index.vue';
   import Menu from '@/components/menu/index.vue';
   import Footer from '@/components/footer/index.vue';
   import TabBar from '@/components/tab-bar/index.vue';
-  import usePermission from '@/hooks/permission';
   import useResponsive from '@/hooks/responsive';
+  import useIdleTimeout from '@/hooks/useIdleTimeout';
   import PageLayout from './page-layout.vue';
 
   const isInit = ref(false);
@@ -62,7 +62,7 @@
   const router = useRouter();
   const route = useRoute();
   const permission = usePermission();
-  useResponsive(true);
+
   const navbarHeight = `60px`;
   const navbar = computed(() => appStore.navbar);
   const renderMenu = computed(() => appStore.menu && !appStore.topMenu);
@@ -82,26 +82,33 @@
     const paddingTop = navbar.value ? { paddingTop: navbarHeight } : {};
     return { ...paddingLeft, ...paddingTop };
   });
-  const setCollapsed = (val: boolean) => {
-    if (!isInit.value) return; // for page initialization menu state problem
-    appStore.updateSettings({ menuCollapse: val });
-  };
-  watch(
-    () => userStore.role,
-    (roleValue) => {
-      if (roleValue && !permission.accessRouter(route))
-        router.push({ name: 'notFound' });
-    }
-  );
+
   const drawerVisible = ref(false);
   const drawerCancel = () => {
     drawerVisible.value = false;
   };
+
   provide('toggleDrawerMenu', () => {
     drawerVisible.value = !drawerVisible.value;
   });
+
+  // Watch for permission changes and redirect if current route is not accessible
+  watch(
+    () => [userStore.permissions, userStore.roles],
+    () => {
+      if (userStore.permissions.length > 0 && !permission.accessRouter(route)) {
+        router.push({ name: 'notFound' });
+      }
+    },
+    { deep: true }
+  );
+
   onMounted(() => {
     isInit.value = true;
+    // Initialize responsive hook after component is mounted to prevent circular updates
+    useResponsive(true);
+    // Initialize idle timeout detection
+    useIdleTimeout();
   });
 </script>
 

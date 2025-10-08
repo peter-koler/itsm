@@ -2,8 +2,8 @@ import { createApp } from 'vue';
 import ArcoVue from '@arco-design/web-vue';
 import ArcoVueIcon from '@arco-design/web-vue/es/icon';
 import globalComponents from '@/components';
+import store, { useUserStore } from '@/store';
 import router from './router';
-import store from './store';
 import i18n from './locale';
 import directive from './directive';
 import './mock';
@@ -24,5 +24,20 @@ app.use(store);
 app.use(i18n);
 app.use(globalComponents);
 app.use(directive);
+
+// 全局挂载权限判断，兼容 $hasPermission 旧用法
+const userStore = useUserStore();
+app.config.globalProperties.$hasPermission = (
+  permission: string | string[]
+) => {
+  if (Array.isArray(permission)) {
+    // 任一权限即可
+    return userStore.hasAnyPermission(permission);
+  }
+  return userStore.hasPermission(permission);
+};
+app.config.globalProperties.$hasAnyPermission = (permissions: string[]) => {
+  return userStore.hasAnyPermission(permissions);
+};
 
 app.mount('#app');
